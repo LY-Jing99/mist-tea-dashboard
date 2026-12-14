@@ -5,7 +5,8 @@ MIST TEA 是一个模拟连锁奶茶品牌的经营分析项目，目标是建�
 > 当前为 **v1.0 演示版**：15 张表、18 万订单、10 个 API 模块、7 个分析页 + 供应链占位页。  
 > 页面数据全部来自后端 API，未硬编码业务数字。
 
-![经营总览](docs/screenshots/p6_overview.png)
+<img width="1440" height="1000" alt="p1_desktop" src="https://github.com/user-attachments/assets/680f253d-ac0f-41eb-871a-a0ff731e5837" />
+
 
 ## 当前技术栈
 
