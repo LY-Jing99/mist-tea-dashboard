@@ -7,13 +7,6 @@ MIST TEA 是一个模拟连锁奶茶品牌的经营分析项目，目标是建�
 
 ![经营总览](docs/screenshots/p6_overview.png)
 
-- 使用说明：[docs/20_usage_guide.md](docs/20_usage_guide.md)
-- 面试介绍指南：[docs/21_interview_guide.md](docs/21_interview_guide.md)
-- 面试深度解读：[docs/23_interview_deep_dive.md](docs/23_interview_deep_dive.md)
-- 指标与口径速查：[docs/22_metrics_caliber_guide.md](docs/22_metrics_caliber_guide.md)
-- 数据库示例数据：[docs/25_data_samples.md](docs/25_data_samples.md)
-- 发布说明：[docs/19_v1_release.md](docs/19_v1_release.md)
-
 ## 当前技术栈
 
 - Python 3.12
