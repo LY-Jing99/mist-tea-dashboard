@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIST TEA · 区域分析</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+</head>
+<body data-api-state="loading">
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--one"></div>
+    <div class="aurora__blob aurora__blob--two"></div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="MIST TEA 首页">
+        <span class="brand__mark">M</span>
+        <span>
+          <span class="brand__name">MIST TEA</span>
+          <span class="brand__sub">Operations Analytics</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <span class="nav__label">经营分析</span>
+        <a class="nav__item" href="/">经营总览</a>
+        <a class="nav__item is-active" href="/regions" aria-current="page">区域分析</a>
+        <a class="nav__item" href="/stores">门店分析</a>
+        <a class="nav__item" href="/products">商品分析</a>
+        <a class="nav__item" href="/channels">渠道分析</a>
+        <a class="nav__item" href="/members">会员与营销</a>
+        <a class="nav__item" href="/finance">财务分析</a>
+        <a class="nav__item" href="/supply">供应链</a>
+      </nav>
+      <div class="sidebar__foot">
+        <strong>P6 · 区域分析</strong>
+        数据来自后端 API，未硬编码业务数字。
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="topbar__eyebrow">MIST TEA / Operations Analytics</div>
+          <h1>区域分析</h1>
+        </div>
+        <div class="topbar__actions">
+          <span class="pill pill--amber"><span class="pill__dot"></span>模拟数据</span>
+          <span class="pill" id="data-as-of">数据加载中</span>
+          <button class="btn" id="refresh" type="button">刷新</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <form class="filter-bar glass" id="filter-bar" aria-label="全局筛选">
+          <div class="field">
+            <label for="start-date">开始</label>
+            <input id="start-date" type="date" value="2026-01-01">
+          </div>
+          <div class="field">
+            <label for="end-date">结束</label>
+            <input id="end-date" type="date" value="2026-12-31">
+          </div>
+          <div class="field">
+            <label for="ownership">类型</label>
+            <select id="ownership">
+              <option value="">全部</option>
+              <option value="DIRECT">直营</option>
+              <option value="FRANCHISE">加盟</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="channel">渠道</label>
+            <select id="channel"><option value="">全部</option></select>
+          </div>
+          <button class="btn" type="reset">重置</button>
+        </form>
+
+        <div class="notice error-banner" id="error-banner" role="alert" hidden>
+          <strong>加载失败：</strong><span id="error-message"></span>
+        </div>
+
+        <section class="kpi-grid" aria-label="区域指标">
+          <article class="kpi-card glass">
+            <div class="kpi-card__label">区域数</div>
+            <div class="kpi-card__value" id="kpi-regions">—</div>
+          </article>
+          <article class="kpi-card glass">
+            <div class="kpi-card__label">门店数</div>
+            <div class="kpi-card__value" id="kpi-stores">—</div>
+          </article>
+          <article class="kpi-card glass">
+            <div class="kpi-card__label">直营门店</div>
+            <div class="kpi-card__value" id="kpi-direct">—</div>
+          </article>
+          <article class="kpi-card glass">
+            <div class="kpi-card__label">加盟门店</div>
+            <div class="kpi-card__value" id="kpi-franchise">—</div>
+          </article>
+          <article class="kpi-card glass">
+            <div class="kpi-card__label">净销售额</div>
+            <div class="kpi-card__value" id="kpi-net">—</div>
+          </article>
+          <article class="kpi-card glass">
+            <div class="kpi-card__label">单店均销</div>
+            <div class="kpi-card__value" id="kpi-avg">—</div>
+          </article>
+        </section>
+
+        <section class="chart-grid" aria-label="区域图表">
+          <article class="chart-card glass">
+            <div class="chart-card__head"><h3>区域净销售额</h3></div>
+            <div class="chart-box" id="chart-sales"></div>
+          </article>
+          <article class="chart-card glass">
+            <div class="chart-card__head"><h3>直营 / 加盟门店</h3></div>
+            <div class="chart-box" id="chart-stores"></div>
+          </article>
+        </section>
+
+        <section class="table-card glass" aria-labelledby="region-title">
+          <div class="table-card__head">
+            <h3 id="region-title">区域明细</h3>
+          </div>
+          <table class="data-table" id="region-table">
+            <thead>
+              <tr><th>区域</th><th>门店</th><th>直营</th><th>加盟</th><th>订单</th><th>净销售额</th><th>单店均销</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <footer class="footer">
+          <span>MIST TEA · 模拟经营分析项目 · 非真实经营数据</span>
+          <span id="footer-status">数据加载中</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="/assets/vendor/echarts.min.js"></script>
+  <script type="module" src="/assets/js/regions.js"></script>
+</body>
+</html>

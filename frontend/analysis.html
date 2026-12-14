@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIST TEA · 经营分析</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+</head>
+<body data-api-state="loading">
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--one"></div>
+    <div class="aurora__blob aurora__blob--two"></div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="MIST TEA 首页">
+        <span class="brand__mark">M</span>
+        <span>
+          <span class="brand__name">MIST TEA</span>
+          <span class="brand__sub">Operations Analytics</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <span class="nav__label">经营分析</span>
+        <a class="nav__item" href="/" data-page="overview">经营总览</a>
+        <a class="nav__item" href="/regions" data-page="regions">区域分析</a>
+        <a class="nav__item" href="/stores" data-page="stores">门店分析</a>
+        <a class="nav__item" href="/products" data-page="products">商品分析</a>
+        <a class="nav__item" href="/channels" data-page="channels">渠道分析</a>
+        <a class="nav__item" href="/members" data-page="members">会员与营销</a>
+        <a class="nav__item" href="/finance" data-page="finance">财务分析</a>
+        <a class="nav__item" href="/supply" data-page="supply">供应链</a>
+      </nav>
+      <div class="sidebar__foot">
+        <strong>P6 · BI 看板</strong>
+        数据来自后端 API，未硬编码业务数字。
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="topbar__eyebrow">MIST TEA / Operations Analytics</div>
+          <h1 id="page-title">经营分析</h1>
+        </div>
+        <div class="topbar__actions">
+          <span class="pill pill--amber"><span class="pill__dot"></span>模拟数据</span>
+          <span class="pill" id="data-as-of">数据加载中</span>
+          <button class="btn" id="refresh" type="button">刷新</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <form class="filter-bar glass" id="filter-bar" aria-label="全局筛选">
+          <div class="field"><label for="start-date">开始</label><input id="start-date" type="date" value="2026-01-01"></div>
+          <div class="field"><label for="end-date">结束</label><input id="end-date" type="date" value="2026-12-31"></div>
+          <div class="field"><label for="region">区域</label><select id="region"><option value="">全部</option></select></div>
+          <div class="field"><label for="branch">分公司</label><select id="branch"><option value="">全部</option></select></div>
+          <div class="field"><label for="ownership">类型</label><select id="ownership"><option value="">全部</option><option value="DIRECT">直营</option><option value="FRANCHISE">加盟</option></select></div>
+          <div class="field"><label for="channel">渠道</label><select id="channel"><option value="">全部</option></select></div>
+          <button class="btn" type="reset">重置</button>
+        </form>
+
+        <div class="notice error-banner" id="error-banner" role="alert" hidden>
+          <strong>加载失败：</strong><span id="error-message"></span>
+        </div>
+
+        <div id="page-body"></div>
+
+        <footer class="footer">
+          <span>MIST TEA · 模拟经营分析项目 · 非真实经营数据</span>
+          <span id="footer-status">数据加载中</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="/assets/vendor/echarts.min.js"></script>
+  <script type="module" src="/assets/js/analysis.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# MIST TEA P3 simulation configuration
+# Fixed seed makes the generated dataset reproducible.
+
+seed: 20261212
+order_count: 180000
+start_date: "2026-01-01"
+end_date: "2026-12-31"
+
+store_count: 100
+direct_store_count: 60
+franchise_store_count: 40
+product_count: 50
+customer_count: 30000
+campaign_count: 24
+
+# 40 raw materials are reserved for the future supply-chain module.
+# They are not written to the 15-table V1 database.
+material_count: 40

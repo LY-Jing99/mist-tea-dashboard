@@ -1,0 +1,63 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ---- Virtual environment ----
+.venv/
+venv/
+env/
+
+# ---- Test / lint / coverage ----
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.coverage.*
+pytest-of-*/
+
+# ---- Database and generated data ----
+# The SQLite database and generated reports are rebuilt by scripts, so they
+# are not committed.
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.sqlite
+data/*.sqlite3
+data/*.json
+data/raw/
+data/exports/
+
+# ---- Playwright / browser ----
+test-results/
+playwright-report/
+blob-report/
+.tmp/
+
+# ---- Node (only if frontend tooling is added later) ----
+node_modules/
+
+# ---- Logs ----
+*.log
+logs/
+docs/
+
+
+
+# ---- IDE / OS ----
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Local environment ----
+.env
+.env.local
+.env.*.local
