@@ -7,6 +7,7 @@ MIST TEA 是一个模拟连锁奶茶品牌的经营分析项目，目标是建�
 
 <img width="1440" height="1000" alt="p1_desktop" src="https://github.com/user-attachments/assets/680f253d-ac0f-41eb-871a-a0ff731e5837" />
 
+<img width="1440" height="1983" alt="p6_overview" src="https://github.com/user-attachments/assets/59bd5527-0b87-4477-a39d-c8dcf43fe65f" />
 
 ## 当前技术栈
 
